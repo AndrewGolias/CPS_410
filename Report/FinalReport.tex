@@ -1,0 +1,213 @@
+% CPS 410 Final Project Report
+% Authors: Natalie Krueger, Treazure Edwards, Andrew Golias
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[margin=0.72in,top=0.78in,bottom=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{placeins}
+
+\graphicspath{{../Images/}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\setlength{\columnsep}{0.26in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[subfigure]{font=footnotesize,labelfont=bf}
+\setlist{nosep,leftmargin=*}
+
+\title{\vspace{-1.1em}\bfseries CPS 410 Final Project Report}
+\author{Natalie Krueger$^{1}$, Treazure Edwards$^{1}$, and Andrew Golias$^{1}$\\
+\small $^{1}$University of Dayton, Dayton, OH, U.S.\\
+\small \href{mailto:kruegern2@udayton.edu}{kruegern2@udayton.edu},
+\href{mailto:edwardst8@udayton.edu}{edwardst8@udayton.edu},
+\href{mailto:goliasa1@udayton.edu}{goliasa1@udayton.edu}}
+\date{}
+
+\begin{document}
+\maketitle\vspace{-1.5em}
+
+\begin{abstract}
+Medical patients and providers have worked with numerous systems and applications for years, each one promising different information and providing limited interactions. Our goal was to create an interface that can be versatile for all medical intake patients, allowing for rapid discovery of information. The common challenge we found through our research is that medical providers struggle to access all necessary information when providing treatment. Records often get duplicated, deleted, or lost between different systems and healthcare networks. To address this challenge, we adapted a two phase approach. In Phase 1, we completed interviews with experienced hospital staff and tested with low-level artifacts. In Phase 2, we gave a technical prototype to members we interviewed--explaining the what and how--from our initial study, to test our product. We noted our key findings in a final analysis report where we once more iterated over our design. Our application allows for smooth and easy traversal of medical applications for users, providing a visualization of human anatomy alongside detailed notes about the patient.
+
+\textbf{Keywords:} Electronic Health Record, User Design, Hospital Triage, Medicare
+\end{abstract}
+
+
+\section{Introduction}
+Emergency Room (ER) medical intake represents one of the most high-stakes, time-sensitive environments in modern healthcare delivery. When a patient arrives at an emergency department, clinical care teams -- specifically ER triage nurses -- must rapidly assess acute symptoms, establish medical history, and initiate clinical decision-making. However, emergency intake workflows are severely constrained by systemic information friction. Patient health records are frequently fragmented across disparate hospital Electronic Health Record (EHR) systems (e.g., Epic, MyChart, Cerner), restricted due to cross-network institutional silos, or missing entirely when out-of-network patients seek emergency care.
+
+This structural fragmentation forces ER nurses to manually reconstruct patient medical histories under intense time pressure while simultaneously managing patient acute distress. When patients are in severe pain, elderly, or managing complex chronic conditions such as sickle cell disease, they may struggle to recall critical clinical details, including major organ conditions, prior surgeries, active prescriptions, and life-threatening allergies. In circumstances where previous records cannot be immediately retrieved, hospital intake staff are often forced to generate duplicate patient profiles within the local EHR. These duplicate files must later be manually reconciled and merged before submitting claims to insurance or Medicare, introducing severe administrative overhead, billing delays, and clinical risks.
+
+The central goal of this research project is to address this critical information gap by designing, prototyping, and evaluating a versatile, role-segmented digital interface that streamlines health record access during ER intake encounters. Through a multi-stage design sprint methodology encompassing needs assessment (Sprint 1), iterative paper prototyping (Sprint 2), and high-fidelity usability testing (Analyze \& Iterate Phase), this project investigates how interactive anatomical visualizations, role-based access permissions, and targeted interface refinements can enhance clinical documentation accuracy, accelerate intake navigation, and empower both patients and healthcare providers.
+
+\section{Background / Related Work}
+The integration of Agile frameworks, rapid design sprints, and user-centered design (UCD) methodologies in digital health has expanded significantly in recent human-computer interaction (HCI) literature. To situate our research within established academic paradigms, we examine existing literature on agile software engineering in healthcare, low-code/no-code (LCNC) rapid prototyping, and usability evaluation frameworks. Note that external study reports evaluated in this section (e.g., Alnanih, 2024; Utakrit et al., 2026) serve exclusively as technical and methodological baseline comparisons for digital health UI research, and do not represent the empirical work conducted by our student project group.
+
+In mobile health (mHealth) application engineering, aligning developer execution with end-user clinical needs requires structured iterative development. Alnanih (2024) demonstrated how combining the Scrum framework with Grounded Theory qualitative analysis enables agile development teams to systematically translate qualitative user needs -- such as chronic disease management protocols -- into structured database schema and user interfaces. By executing iterative sprints covering requirements analysis, database architecture, and interface prototyping, Alnanih (2024) achieved exceptional System Usability Scale (SUS) ratings (>82/100) and demonstrated that non-expert end-users could navigate complex health tracking tasks with performance comparable to expert evaluators.
+
+Simultaneously, the adoption of Design Sprint (DS) methodologies and AI-assisted prototyping tools has accelerated healthcare UX innovation. Utakrit et al. (2026) evaluated the usability of no-code digital health platforms using a 5-stage Design Sprint framework (Understand, Ideate, Decide, Prototype, Validate). Their empirical findings underscored that rapid visual prototyping significantly reduces technical barriers, allowing multidisciplinary teams to validate complex health concepts -- such as automated triage, appointment scheduling, and role-based data sharing in near real-time. Utakrit et al. (2026) emphasized that high usability across learnability, efficiency, and error prevention relies heavily on minimalistic interface design, clear visual hierarchy, and predictable navigation flows.
+
+Our project builds directly upon and extends these foundational paradigms. While prior mHealth research often focuses on general wellness tracking or routine outpatient management, our work specifically targets the high-friction, acute context of ER triage. By leveraging iterative Design Sprints to bridge the gap between patient self-reporting and clinician documentation, our project extends prior mHealth UI literature by introducing an interactive human body diagram as a primary navigation metaphor for rapid clinical history retrieval.
+
+\section{Methods}
+Our project employed a rigorous two-phase design methodology spanning three primary stages: Phase 1 Needs Assessment (Sprint 1), Phase 2 Iterative Prototyping (Sprint 2), and Phase 3 Advanced Usability Refinement (Analyze \& Iterate Phase).
+
+\subsection*{Phase 1 -- Understanding User Needs (Sprint 1)}
+The objective of Phase 1 was to deeply investigate ER intake workflows, identify systemic pain points experienced by clinical staff, and formulate candidate design opportunities.
+
+\paragraph{Research Methods \& Data Collection}
+To establish a comprehensive understanding of ER intake, the team utilized a multi-modal qualitative research approach:
+\begin{enumerate}
+\item \textbf{Clinical Staff Semi-Structured Interviews:} In-depth interviews with an active ER nurse with extensive experience managing intake triage and transitioning between legacy paper records and modern EHR platforms (Epic and MyChart).
+\item \textbf{Observational Video Analysis:} Video documentation of patients managing chronic illnesses (specifically sickle cell disease) during acute hospital visits.
+\item \textbf{Synthesis Artifacts:} Synthesis of empirical qualitative data into an Affinity Diagram, an Empathy Canvas, a Nurse Journey Map with a Triage Stress Curve, and an AI-assisted Concept Map.
+\end{enumerate}
+
+\paragraph{Participants \& Demographics}
+\begin{itemize}
+\item \textbf{Primary Interviewee:} 1 active ER triage nurse experienced in EHR transitions, patient processing, and Medicare billing regulations.
+\item \textbf{Observational Sample:} 6 video-documented clinical cases focusing on sickle cell patients navigating hospital admissions.
+\end{itemize}
+
+\paragraph{Guiding Questions}
+\begin{itemize}
+\item How does hospital staff typically learn about patient history upon ER arrival?
+\item What specific friction occurs when processing returning patients versus out-of-network patients?
+\item How do nurses confirm chronic conditions (e.g., sickle cell disease) when supporting documentation is absent?
+\item What crucial pieces of information are most frequently missing during triage?
+\item How do institutional regulations (e.g., Medicare billing constraints, diagnostic language requirements) impact clinical treatment decisions?
+\end{itemize}
+
+\paragraph{Approach to Analysis}
+Qualitative data were transcribed and categorized using thematic coding across five structural dimensions: (1) Patient History \& Critical Information, (2) Records \& Information Access, (3) Continuity \& Communication, (4) Policy \& Workflow Constraints, and (5) Treatment Risk/Opportunity. Findings were mapped to a 7-node structural concept map establishing relationships between Patients, ER Nurses, Symptoms, History, Tests, EHRs, and Medicare Rules.
+
+\subsection*{Phase 2 -- Iterative Design (Sprint 2 \& Analyze/Iterate Phase)}
+Phase 1 synthesis yielded two core opportunity statements: (1) ER nurses struggle to make confident treatment decisions when medical history is incomplete, and (2) ER nurses struggle to balance immediate care with rigid documentation requirements. These insights established our design direction: creating a role-segmented mobile application featuring an interactive anatomical body diagram and an outreach record request system for out-of-network patient transfers.
+
+Prototyping spanned three iterative cycles:
+\begin{itemize}
+\item \textbf{Cycle 1 (Sprint 2 Ideation):} Crazy 8s sketches, SCAMPER framework (role-based patient vs provider views), and Storyboarding.
+\item \textbf{Cycle 2 (Sprint 2 Paper Prototype):} Initial and refined paper prototypes tested with 6 student participants (Computer Science, Engineering, Political Science, Pre-Med, Nursing, Marketing) yielding a 6-item Design Change Log.
+\item \textbf{Cycle 3 (Analyze \& Iterate High-Fi Prototype):} Interactive Figma prototype tested with 5 participants across 3 realistic task scenarios, prioritizing refinements in navigation clarity, text visibility/contrast, and anatomical diagram mobility.
+\end{itemize}
+
+\section{Findings}
+\subsection*{Phase 1 -- Needs Assessment Findings}
+The Phase 1 investigation revealed three primary structural barriers governing emergency room intake:
+\begin{enumerate}
+\item \textbf{Reconstructing History Under Acute Time Pressure:} ER nurses sit at the intersection between severe time constraints, patient acute distress, and fragmented EHR systems. As one interviewed ER nurse emphasized, ``Running tests can confirm an existing problem, but cannot show an entire history.''
+\item \textbf{Out-of-Network Silos \& Duplicate File Creation:} When out-of-network patients (``Jeff'' scenario) visit an ER, hospital systems frequently fail to pull prior records, leading staff to generate duplicate patient profiles that require costly manual merging prior to billing.
+\item \textbf{Policy \& Billing Friction (Medicare Constraints):} Medicare enforces strict diagnostic language guidelines and prohibits duplicate testing (``double dipping'') for chronic conditions like sickle cell disease.
+\end{enumerate}
+\noindent The supporting Phase 1 artifacts are linked below: \hyperref[fig:concept-map]{Figure 1}, \hyperref[fig:journey-map]{Figure 2}, and \hyperref[fig:empathy-canvas]{Figure 3}.
+
+\subsection*{Phase 3 -- Iterative Design Findings}
+Usability testing on the interactive Figma prototype identified three major usability friction points, driving targeted design solutions without requiring complete interface overhauls:
+
+\begin{table*}[t]
+\centering\small
+\caption{Usability Issues, User Impact, and Implemented Design Solutions}
+\begin{tabularx}{\textwidth}{@{}p{0.21\textwidth}p{0.37\textwidth}X@{}}
+\toprule
+\textbf{Usability Issue Identified} & \textbf{User Impact} & \textbf{Implemented Design Solution} \\
+\midrule
+1. Unclear Navigation Between Diagram Levels & Users closed the entire overview using the ``X'' button instead of returning to the previous body diagram level. & Replaced generic ``X'' close buttons with explicit back arrows and added information (``i'') icons next to body region headers to clarify button behavior. \\
+2. Text Readability \& Display Contrast & Users with visual impairments struggled to read small font labels and differentiate flat buttons from backgrounds. & Significantly increased body and header font sizes, boosted color contrast on quick-action buttons, and added subtle drop-shadows to elevate interactive cards. \\
+3. Body Diagram Mobility Confusion & First-time users were confused about how tapping specific body parts opened sub-region overlays. & Introduced a mandatory top-screen onboarding tutorial banner upon initial login, highlighting interactive anatomical regions before users explore the full app. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\noindent The matching early ideation and prototype artifacts appear below: \hyperref[fig:ideation]{Figure 4}, \hyperref[fig:paper-prototypes]{Figure 5}, \hyperref[fig:figma-screens]{Figure 6}, and \hyperref[fig:usability-comparison]{Figure 7}.
+
+\section{Discussion}
+The iterative design process successfully bridged the Emergency Room intake information gap identified during the Phase 1 needs assessment by grounding prototype development directly in recorded user interaction data across multiple design cycles. By benchmarking participant navigation behaviors against the initial baseline interview with an active ER triage nurse, the project narrowed the scope of immediately critical clinical data and established an intuitive visual hierarchy that prevents screen clutter.
+
+The primary usability barrier identified across testing cycles was navigation difficulties. Initial concerns regarding user uncertainty emerged during Sprint 2 paper prototype evaluations -- where participants struggled with system flow and conceptualized external EHR connectivity constraints -- and escalated during high-fidelity Figma testing, where users experienced confusion regarding overlay transitions within the interactive body diagram and returning to the primary home screen. By introducing explicit back-arrow affordances, info icon callouts, and an upfront onboarding tutorial banner, the final prototype successfully resolved navigation ambiguity while maintaining the core anatomical visualization metaphor.
+
+Reflecting on the overall project lifecycle reveals several structural and technical limitations that influenced design execution:
+\begin{enumerate}
+\item \textbf{Data Privacy and Regulatory Compliance:} Due to the exploratory scope of our research initiative, the project operated under unknown technical specifications regarding HIPAA data-sharing mandates and institutional role-based authentication protocols. These constraints required establishing explicit design assumptions: assuming that hospital EHR networks could interface directly with patient mobile terminals and that clinical staff could seamlessly authenticate via patient barcode/ID scans to access and edit medical records.
+\item \textbf{System Integration Boundaries:} The prototype focused on frontend visual interaction rather than live database synchronization. Consequently, seamless cross-network EHR record retrieval (e.g., retrieving out-of-network history for patients like ``Jeff'') was simulated via role-segmented permissions rather than evaluated through active backend API endpoints.
+\item \textbf{Prototyping Tool Constraints:} Utilizing a free student-tier Figma environment restricted the implementation of advanced interactive features, such as fluid anatomical zooming animations, dynamic sub-region transitions, or interactive onboarding tutorials. However, because the study primarily aimed to evaluate static visual layout clarity and information hierarchy for emergency intake, this tool constraint did not compromise the overarching research conclusions.
+\end{enumerate}
+
+Based on empirical user feedback and iterative prototyping insights, we offer the following recommendations for future human-computer interaction researchers and digital health designers:
+\begin{itemize}
+\item \textbf{Cross-Network Integration and Role Authentication:} Future design cycles should develop standardized, HIPAA-compliant API protocols for instant cross-network record authorization, establishing secure pathways for clinical staff to edit and verify patient charts during emergency triage.
+\item \textbf{Causal and Psychological Symptom Tracking:} Future iterations should expand the anatomical diagram framework to accommodate psychological symptoms and secondary causal injuries (e.g., tracking motor/cognitive trauma resulting from a stroke), providing a holistic multi-layered view of patient history.
+\item \textbf{Wearable Sensor and Vitals Synchronization:} Incorporating real-time synchronization with commercial wearable devices (e.g., continuous heart rate, blood oxygen, and glucose monitoring) can automatically populate intake vitals, encouraging sustained long-term patient engagement and providing clinicians with instant objective data upon hospital arrival.
+\end{itemize}
+
+\clearpage
+\noindent\textbf{Figures referenced in Findings}\par\medskip
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}\centering\includegraphics[width=\linewidth,height=1.45in,keepaspectratio]{concept-map-ds1.png}\caption{}\label{fig:concept-map}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering\includegraphics[width=\linewidth,height=1.45in,keepaspectratio]{journey-map-ds1.png}\caption{}\label{fig:journey-map}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering\includegraphics[width=\linewidth,height=1.45in,keepaspectratio]{empathy-canvas-ds1.png}\caption{}\label{fig:empathy-canvas}\end{subfigure}
+\caption{Phase 1 research synthesis artifacts. Figure 1 is the Concept Map of ER Patient Information Access, illustrating the structural relationship between ER Nurses, Patients, Current Symptoms, Patient History, Diagnostic Tests, Electronic Record Systems (Epic/MyChart), and Medicare Billing Rules. Figure 2 is the ER Nurse Journey Map and Triage Stress Curve, mapping the intake experience across Before, During, and After stages and highlighting the peak stress moment when nurses must make critical treatment decisions before complete patient history is accessible. Figure 3 is the Empathy Canvas for ER Intake Staff, mapping what ER nurses Think, Feel, Say, Do, Hear, and See and emphasizing systemic pains regarding billing policies and unarticulated patient pain.}
+\label{fig:phase1-artifacts}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.19\textwidth}\centering\includegraphics[width=\linewidth,height=1.32in,keepaspectratio]{crazy8-body-visualization-ds2.jpeg}\caption{Body sketch}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.19\textwidth}\centering\includegraphics[width=\linewidth,height=1.32in,keepaspectratio]{crazy8-ehr-provider-ds2.jpeg}\caption{Provider view}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.19\textwidth}\centering\includegraphics[width=\linewidth,height=1.32in,keepaspectratio]{crazy8-ehr-mobile-ds2.jpeg}\caption{Mobile view}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.19\textwidth}\centering\includegraphics[width=\linewidth,height=1.32in,keepaspectratio]{scamper-design-ds2.jpeg}\caption{SCAMPER}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.19\textwidth}\centering\includegraphics[width=\linewidth,height=1.32in,keepaspectratio]{storyboard-ds2.jpeg}\caption{Storyboard}\end{subfigure}
+\caption{Sprint 2 ideation artifacts: Crazy 8s sketches, SCAMPER framework, and storyboard. These artifacts display early design ideation, including anatomical sketches, out-of-network record request button concepts (``Jeff'' scenario), and the ER patient-doctor interaction storyboard.}
+\label{fig:ideation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}\centering\includegraphics[width=\linewidth,height=2.0in,keepaspectratio]{testing-paper-prototype-ds2.jpeg}\caption{Initial paper prototype}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}\centering\includegraphics[width=\linewidth,height=2.0in,keepaspectratio]{final-paper-prototype-ds2.png}\caption{Refined paper prototype}\end{subfigure}
+\caption{Low-fidelity paper prototypes and Design Change Log refinements. The initial and refined paper prototypes were utilized during initial participant co-design sessions.}
+\label{fig:paper-prototypes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}\centering\includegraphics[width=\linewidth,height=1.9in,keepaspectratio]{figma-home-screen-after.png}\caption{Patient Home Screen}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering\includegraphics[width=\linewidth,height=1.9in,keepaspectratio]{figma-diagram-level-after.png}\caption{Interactive body overview and sub-region overlay}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering\includegraphics[width=\linewidth,height=1.9in,keepaspectratio]{figma-tutorial-addition.png}\caption{Onboarding tutorial highlight mode}\end{subfigure}
+\caption{High-fidelity Figma prototype interface screens, including the Patient Home Screen, the Interactive Body Overview with Arm/Leg sub-region overlays, and the Onboarding Tutorial highlight mode.}
+\label{fig:figma-screens}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.15\textwidth}\centering\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figma-home-screen-before.png}\caption{Home before}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.15\textwidth}\centering\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figma-home-screen-after.png}\caption{Home after}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.15\textwidth}\centering\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figma-navigation-before.png}\caption{Navigation before}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.15\textwidth}\centering\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figma-navigation-after.png}\caption{Navigation after}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.15\textwidth}\centering\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figma-visibility-before.png}\caption{Visibility before}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.15\textwidth}\centering\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figma-visibility-after.png}\caption{Visibility after}\end{subfigure}
+\caption{Usability testing before vs. after prototype improvements. Side-by-side visual comparisons of interface components before and after usability refinements highlight enlarged typography, high-contrast buttons, and info (``i'') icon integrations.}
+\label{fig:usability-comparison}
+\end{figure}
+
+\section{References}
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=0.45em]
+\item Alnanih, R. (2024). Enhancing usability: A Grounded Theory approach-based Scrum framework for mobile application design. \emph{Procedia Computer Science, 241}, 162--170. \url{https://doi.org/10.1016/j.procs.2024.08.023}
+\item American Psychological Association. (2020). \emph{Publication manual of the American Psychological Association} (7th ed.). \url{https://doi.org/10.1037/0000165-000}
+\item Utakrit, N., et al. (2026). Designing AI-powered healthcare applications with no-code tools: A usability study using design sprint methodology. In \emph{Proceedings of the 2026 8th Asia Pacific Information Technology Conference (APIT 2026)} (pp. 1--7). ACM. \url{https://doi.org/10.1145/3796130.3796150}
+\end{enumerate}
+
+\end{document}
